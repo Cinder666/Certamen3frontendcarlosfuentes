@@ -1,6 +1,8 @@
+import { Injectable } from '@nestjs/common';
 import { Atencion } from '../dto/atencion.js';
 import { AtencionApi } from '../dto/atencion-api.js';
 
+@Injectable()
 export class AtencionesMapper {
   public toAtencion(api: AtencionApi): Atencion {
     const atencion = new Atencion();

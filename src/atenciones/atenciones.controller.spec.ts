@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AtencionApi } from '../dto/atencion-api.js';
+import { AtencionesMapper } from '../utils/atenciones-mapper.js';
 import { AtencionesController } from './atenciones.controller.js';
 import { AtencionesService } from './atenciones.service.js';
 
@@ -32,7 +33,10 @@ describe('AtencionesController', () => {
     vi.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       controllers: [AtencionesController],
-      providers: [{ provide: AtencionesService, useValue: mockService }],
+      providers: [
+        AtencionesMapper,
+        { provide: AtencionesService, useValue: mockService },
+      ],
     }).compile();
 
     controller = module.get<AtencionesController>(AtencionesController);

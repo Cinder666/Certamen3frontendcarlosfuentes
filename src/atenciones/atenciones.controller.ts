@@ -5,9 +5,10 @@ import { AtencionesService } from './atenciones.service.js';
 
 @Controller('atenciones')
 export class AtencionesController {
-  private readonly mapper = new AtencionesMapper();
-
-  constructor(private readonly atencionesService: AtencionesService) {}
+  constructor(
+    private readonly atencionesService: AtencionesService,
+    private readonly mapper: AtencionesMapper,
+  ) {}
 
   @Get()
   async getAtenciones(): Promise<Atencion[]> {

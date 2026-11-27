@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment & IDE
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+
+# Coverage & logs
+coverage/
+*.log
+
+# Agent tooling
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
